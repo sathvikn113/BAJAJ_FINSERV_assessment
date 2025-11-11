@@ -1,0 +1,222 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║        BAJAJ FINSERV HEALTH - JAVA QUALIFIER SUBMISSION             ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  📋 CANDIDATE INFORMATION                                            │
+└─────────────────────────────────────────────────────────────────────┘
+  Name:          Sathvik N
+  Registration:  U25UV22T040059
+  Email:         sathvik.n@campusuvce.in
+  Question:      Question 1 (Odd Registration Number)
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  🎯 PROJECT OVERVIEW                                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+  A Spring Boot application that:
+  
+  1. ✅ Generates webhook via POST API on startup
+  2. ✅ Receives JWT access token and webhook URL
+  3. ✅ Solves SQL Problem (Question 1)
+  4. ✅ Submits solution with JWT authentication
+  5. ✅ Receives success confirmation
+  6. ✅ Exits automatically
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  💡 SQL SOLUTION (Question 1)                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Problem: Find highest salary NOT paid on 1st day of any month
+  
+  SELECT p.AMOUNT as SALARY, 
+         CONCAT(e.FIRST_NAME, ' ', e.LAST_NAME) as NAME, 
+         TIMESTAMPDIFF(YEAR, e.DOB, CURDATE()) as AGE, 
+         d.DEPARTMENT_NAME 
+  FROM PAYMENTS p 
+  JOIN EMPLOYEE e ON p.EMP_ID = e.EMP_ID 
+  JOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_ID 
+  WHERE DAY(p.PAYMENT_TIME) != 1 
+  ORDER BY p.AMOUNT DESC 
+  LIMIT 1
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  🛠️  TECHNICAL STACK                                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Framework:     Spring Boot 3.2.0
+  Java Version:  17
+  Build Tool:    Maven 3.8.7
+  HTTP Client:   RestTemplate
+  Auth Method:   JWT Token
+  Package Type:  Executable JAR (21MB)
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  📁 PROJECT STRUCTURE                                                │
+└─────────────────────────────────────────────────────────────────────┘
+
+  /app/
+  ├── pom.xml                               # Maven configuration
+  ├── src/
+  │   └── main/
+  │       ├── java/com/bajajfinservhealth/
+  │       │   └── WebhookQualifierApplication.java
+  │       └── resources/
+  │           └── application.properties
+  ├── target/
+  │   └── webhook-qualifier.jar             # Executable JAR (21MB)
+  ├── README.md                             # Main documentation
+  ├── README_SUBMISSION.md                  # Detailed docs
+  ├── HOW_TO_SUBMIT.md                      # Submission guide
+  ├── TEST_RESULTS.md                       # Test logs
+  ├── QUICK_START.txt                       # Quick reference
+  └── .gitignore                            # Git ignore rules
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  🚀 BUILD & RUN                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+  # Build the project
+  mvn clean package
+
+  # Run the application
+  java -jar target/webhook-qualifier.jar
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  🧪 TEST RESULTS                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+  ✅ Build Status:           SUCCESS
+  ✅ JAR Creation:            SUCCESS (21MB)
+  ✅ Webhook Generation:      200 OK
+  ✅ JWT Token Received:      VALID
+  ✅ SQL Submission:          200 OK
+  ✅ Server Response:         {"success":true}
+  ✅ Application Behavior:    CORRECT (auto-exit)
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  🔑 KEY FEATURES                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+  ✓ Automatic execution on startup (CommandLineRunner)
+  ✓ No web server (spring.main.web-application-type=none)
+  ✓ JWT authentication in Authorization header
+  ✓ RestTemplate for HTTP requests
+  ✓ Comprehensive error handling
+  ✓ Detailed logging for debugging
+  ✓ Clean, production-ready code
+  ✓ Follows Spring Boot best practices
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  📊 API FLOW                                                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Step 1: Generate Webhook
+  ━━━━━━━━━━━━━━━━━━━━━━━━
+  POST /hiring/generateWebhook/JAVA
+  Body: {name, regNo, email}
+  ↓
+  Response: {webhook, accessToken}
+
+  Step 2: Submit Solution
+  ━━━━━━━━━━━━━━━━━━━━━━━
+  POST <webhook_url>
+  Authorization: <accessToken>
+  Body: {finalQuery}
+  ↓
+  Response: {"success":true,"message":"Webhook processed successfully"}
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  📤 SUBMISSION                                                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Form URL: https://forms.office.com/r/0QQ7C7x1eC
+
+  Required:
+  ┌─────────────────────────────────────────────────────────────────┐
+  │ 1. GitHub Repository URL (public)                               │
+  │    Format: https://github.com/username/repo.git                 │
+  │                                                                 │
+  │ 2. JAR Download Link (direct/raw)                               │
+  │    Format: https://github.com/.../webhook-qualifier.jar        │
+  │                                                                 │
+  │ 3. Candidate Details                                            │
+  │    - Name: Sathvik N                                            │
+  │    - Reg No: U25UV22T040059                                     │
+  │    - Email: sathvik.n@campusuvce.in                             │
+  └─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  ✅ SUBMISSION CHECKLIST                                             │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Before submitting, verify:
+
+  □ GitHub repository is PUBLIC
+  □ All source code is committed
+  □ JAR file is accessible (test download)
+  □ Application builds successfully
+  □ Application runs without errors
+  □ Webhook generation works (200 OK)
+  □ Solution submission succeeds (200 OK)
+  □ README documentation is complete
+  □ Personal details are correct
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  📚 DOCUMENTATION FILES                                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+  • README.md              - Main overview and quick start
+  • README_SUBMISSION.md   - Comprehensive project documentation
+  • HOW_TO_SUBMIT.md       - Step-by-step submission guide
+  • TEST_RESULTS.md        - Detailed test execution logs
+  • QUICK_START.txt        - Quick reference guide
+  • PROJECT_SUMMARY.txt    - This file (visual summary)
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  🎯 ASSIGNMENT COMPLIANCE                                            │
+└─────────────────────────────────────────────────────────────────────┘
+
+  ✅ On startup, sends POST to generate webhook
+  ✅ Receives and stores webhook URL and accessToken
+  ✅ Solves SQL problem based on registration number (odd → Q1)
+  ✅ Submits finalQuery to webhook URL
+  ✅ Uses JWT in Authorization header
+  ✅ Uses RestTemplate/WebClient with Spring Boot
+  ✅ No controller/endpoints (CommandLineRunner used)
+  ✅ Application exits after completion
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  💻 COMMAND REFERENCE                                                │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Build:          mvn clean package
+  Run:            java -jar target/webhook-qualifier.jar
+  Clean:          mvn clean
+  Compile:        mvn compile
+  Test Build:     mvn clean package -DskipTests
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  📞 SUPPORT                                                          │
+└─────────────────────────────────────────────────────────────────────┘
+
+  For questions or issues:
+  
+  📧 Email:        sathvik.n@campusuvce.in
+  🎓 Registration: U25UV22T040059
+  🏢 Institution:  UVCE
+
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║              STATUS: ✅ READY FOR SUBMISSION                         ║
+║                                                                       ║
+║  All tests passed. Application working correctly.                    ║
+║  Documentation complete. Ready to submit.                            ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+Last Updated: November 2025
+Built by: Sathvik N
+Purpose: Bajaj Finserv Health Java Qualifier Assessment
