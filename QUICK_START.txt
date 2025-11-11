@@ -1,0 +1,114 @@
+===========================================
+BAJAJ FINSERV HEALTH - JAVA QUALIFIER
+QUICK START GUIDE
+===========================================
+
+Candidate: Sathvik N
+Registration: U25UV22T040059
+Email: sathvik.n@campusuvce.in
+Question: Question 1 (Odd Registration Number)
+
+===========================================
+BUILD & RUN
+===========================================
+
+1. BUILD THE PROJECT:
+   cd /app
+   mvn clean package
+
+2. RUN THE APPLICATION:
+   java -jar target/webhook-qualifier.jar
+
+===========================================
+EXPECTED OUTPUT
+===========================================
+
+✅ Step 1: Webhook Generation - 200 OK
+✅ Step 2: SQL Solution Submission - 200 OK  
+✅ Response: {"success":true,"message":"Webhook processed successfully"}
+
+===========================================
+SQL SOLUTION (Question 1)
+===========================================
+
+Problem: Find highest salary NOT paid on 1st day of month
+
+Query:
+SELECT p.AMOUNT as SALARY, 
+       CONCAT(e.FIRST_NAME, ' ', e.LAST_NAME) as NAME, 
+       TIMESTAMPDIFF(YEAR, e.DOB, CURDATE()) as AGE, 
+       d.DEPARTMENT_NAME 
+FROM PAYMENTS p 
+JOIN EMPLOYEE e ON p.EMP_ID = e.EMP_ID 
+JOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_ID 
+WHERE DAY(p.PAYMENT_TIME) != 1 
+ORDER BY p.AMOUNT DESC 
+LIMIT 1
+
+===========================================
+PROJECT FILES
+===========================================
+
+📁 /app/
+├── pom.xml (Maven config)
+├── src/main/java/com/bajajfinservhealth/
+│   └── WebhookQualifierApplication.java
+├── src/main/resources/
+│   └── application.properties
+├── target/
+│   └── webhook-qualifier.jar (21MB)
+├── README.md (Main documentation)
+├── README_SUBMISSION.md (Detailed docs)
+├── HOW_TO_SUBMIT.md (Submission guide)
+└── TEST_RESULTS.md (Test logs)
+
+===========================================
+SUBMISSION CHECKLIST
+===========================================
+
+Before submitting to: https://forms.office.com/r/0QQ7C7x1eC
+
+□ GitHub repository is PUBLIC
+□ Source code is committed
+□ JAR file is accessible
+□ Test execution successful
+□ README is complete
+□ Personal details verified
+
+===========================================
+KEY FEATURES
+===========================================
+
+✅ Automated webhook generation
+✅ JWT token authentication
+✅ SQL problem solving (Question 1)
+✅ RestTemplate for API calls
+✅ No manual triggers (CommandLineRunner)
+✅ Comprehensive logging
+✅ Production-ready code
+
+===========================================
+TECHNICAL STACK
+===========================================
+
+Framework: Spring Boot 3.2.0
+Java: 17
+Build: Maven 3.8.7
+HTTP: RestTemplate
+Auth: JWT
+Package: Executable JAR
+
+===========================================
+STATUS: ✅ READY FOR SUBMISSION
+===========================================
+
+All tests passed. Application is working correctly.
+Documentation is complete. Ready to submit.
+
+For detailed information, see:
+- README.md (Overview)
+- README_SUBMISSION.md (Full details)
+- HOW_TO_SUBMIT.md (Submission steps)
+- TEST_RESULTS.md (Test logs)
+
+===========================================
